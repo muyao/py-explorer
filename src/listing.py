@@ -2,6 +2,8 @@ import curses
 import os
 from pathlib import Path
 
+import entry
+
 
 class DirWin:
     def __init__(
@@ -81,13 +83,13 @@ class DirWinActive(DirWin):
         return len(os.listdir(self.get_child_path())) == 0
 
     def get_child_path(self) -> Path:
-        return Path(os.curdir) / self._entries[self.selected]
+        return Path(os.curdir).resolve() / self._entries[self.selected]
 
     def get_child_entries(self) -> list[str]:
         if self.is_dir_selected():
-            return sorted(os.listdir(self.get_child_path()))
+            return entry.cld_entries(self.get_child_path())
         else:
-            return ["FILE"]
+            return entry.file_entries(self.get_child_path())
 
     def _show_entries(self) -> None:
         i = self.scroll
