@@ -101,7 +101,7 @@ class App:
 
         # Copy final path to clipboard
         pyperclip.copy(
-            f'cd "{str(Path(os.curdir).resolve()).replace("'", "\\'")}"'
+            f'cd "{str(Path(os.curdir).resolve()).replace('"', '\\"')}"'
         )
 
 
