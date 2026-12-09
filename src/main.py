@@ -82,6 +82,7 @@ class App:
                 else:
                     os.chdir(self.__act_win.get_child_path())
                     self.__act_win.selected = 0
+                    self.__act_win.scroll = 0
 
             # Refresh the windows
             self.__par_win.refresh()
