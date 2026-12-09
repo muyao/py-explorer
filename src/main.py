@@ -2,6 +2,7 @@ import curses
 import os
 from pathlib import Path
 
+import entry
 import input
 import listing
 import pathdisplay
@@ -29,14 +30,14 @@ class App:
             0,
             curses.LINES - 2,
             window_width,
-            lambda: sorted(os.listdir(os.pardir)),
+            entry.par_entries,
         )
         self.__act_win = listing.DirWinActive(
             1,
             window_width + 1,
             curses.LINES - 2,
             2 * window_width + window_extra,
-            lambda: sorted(os.listdir()),
+            entry.act_entries,
         )
         self.__cld_win = listing.DirWin(
             1,
