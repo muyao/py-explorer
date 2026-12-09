@@ -88,6 +88,8 @@ class App:
             self.__act_win.refresh()
             self.__cld_win.refresh()
 
+            self.__path_win.refresh()
+
             curses.doupdate()
             self.__first_frame = False
 
