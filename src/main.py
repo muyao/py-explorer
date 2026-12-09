@@ -9,10 +9,10 @@ import input
 class App:
     def __init__(self) -> None:
         self.__running = True
+        self.__first_frame = True
 
     def run(self, stdscr: curses.window) -> None:
         curses.curs_set(0)
-        curses.halfdelay(1)
 
         # Single line window at the bottom
         self.__input_win = input.InputWin()
@@ -48,7 +48,8 @@ class App:
                 raise RuntimeError("Window resized")
 
             # User input
-            self.__input_win.get_input()
+            if not self.__first_frame:
+                self.__input_win.get_input()
             if self.__input_win.quitted:
                 self.__running = False
 
@@ -74,6 +75,7 @@ class App:
             self.__cld_win.refresh()
 
             curses.doupdate()
+            self.__first_frame = False
 
 
 if __name__ == "__main__":
