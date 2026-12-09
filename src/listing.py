@@ -73,10 +73,16 @@ class DirWinActive(DirWin):
         self.selected = 0
         self._max_selected = 0
 
+    def is_dir_selected(self) -> bool:
+        selected_path = self.get_child_path()
+        return selected_path.is_dir()
+
+    def get_child_path(self) -> Path:
+        return Path(os.curdir) / self._entries[self.selected]
+
     def get_child_entries(self) -> list[str]:
-        selected_path = Path(os.curdir) / self._entries[self.selected]
-        if selected_path.is_dir():
-            return sorted(os.listdir(selected_path))
+        if self.is_dir_selected():
+            return sorted(os.listdir(self.get_child_path()))
         else:
             return ["FILE"]
 

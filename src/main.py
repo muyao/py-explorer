@@ -58,22 +58,23 @@ class App:
             # Change to parent
             if self.__input_win.lr == -1:
                 # Only .. if not in root
-                if Path(os.curdir).resolve() != Path(os.pardir).resolve():
+                if Path(os.curdir).resolve() == Path(os.pardir).resolve():
+                    curses.beep()
+                else:
                     curr_name = Path(os.curdir).resolve().name
                     os.chdir(os.pardir)
                     self.__act_win.selected = self.__par_win.sel_name(curr_name)
                     self.__act_win.selected = min(
                         self.__act_win.selected, self.__act_win.max_y - 3
                     )
-                else:
-                    curses.beep()
 
             # Change to child
             elif self.__input_win.lr == 1:
-                ...
-
-            # Clear screen
-            stdscr.clear()
+                if not self.__act_win.is_dir_selected():
+                    curses.beep()
+                else:
+                    os.chdir(self.__act_win.get_child_path())
+                    self.__act_win.selected = 0
 
             # Refresh the windows
             self.__par_win.refresh()
