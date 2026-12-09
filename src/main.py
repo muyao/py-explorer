@@ -2,8 +2,9 @@ import curses
 import os
 from pathlib import Path
 
-import listing
 import input
+import listing
+import pathdisplay
 
 
 class App:
@@ -17,25 +18,28 @@ class App:
         # Single line window at the bottom
         self.__input_win = input.InputWin()
 
-        # Three directory lists
+        # Window at the top for path
+        self.__path_win = pathdisplay.PathWin()
+
+        # Directory windows
         window_width = curses.COLS // 3
         window_extra = curses.COLS - 3 * window_width
         self.__par_win = listing.DirWin(
-            0,
+            1,
             0,
             curses.LINES - 2,
             window_width,
             lambda: sorted(os.listdir(os.pardir)),
         )
         self.__act_win = listing.DirWinActive(
-            0,
+            1,
             window_width + 1,
             curses.LINES - 2,
             2 * window_width + window_extra,
             lambda: sorted(os.listdir()),
         )
         self.__cld_win = listing.DirWin(
-            0,
+            1,
             2 * window_width + window_extra + 1,
             curses.LINES - 2,
             curses.COLS - 1,
@@ -67,6 +71,9 @@ class App:
                     self.__act_win.selected = min(
                         self.__act_win.selected, self.__act_win.max_y - 3
                     )
+                    if self.__act_win.selected - self.__act_win.scroll < 0:
+                        self.__act_win.scroll = 0
+                        self.__act_win.selected = 0
 
             # Change to child
             elif self.__input_win.lr == 1:

@@ -27,11 +27,11 @@ class DirWin:
         self._entries: list[str] = []
         self.__get_entries = get_entries
         self.max_y, self.max_x = self._win.getmaxyx()
-        self._scroll = 0
+        self.scroll = 0
         self._num_entries = 0
 
     def _show_entries(self) -> None:
-        i = self._scroll
+        i = self.scroll
         for y in range(1, self.max_y - 1):
             if i >= len(self._entries):
                 break
@@ -87,7 +87,7 @@ class DirWinActive(DirWin):
             return ["FILE"]
 
     def _show_entries(self) -> None:
-        i = self._scroll
+        i = self.scroll
         for y in range(1, self.max_y - 1):
             if i >= len(self._entries):
                 break
@@ -106,11 +106,11 @@ class DirWinActive(DirWin):
         self.selected += scroll_amount
         self.limit_sel()
 
-        sel_scr_off = self.selected - self._scroll
-        if sel_scr_off < 3 and self._scroll > 0:
-            self._scroll -= 1
+        sel_scr_off = self.selected - self.scroll
+        if sel_scr_off < 3 and self.scroll > 0:
+            self.scroll -= 1
         elif sel_scr_off > self.max_y - 6:
-            self._scroll += 1
+            self.scroll += 1
 
     def limit_sel(self):
         self.selected = max(self.selected, 0)
