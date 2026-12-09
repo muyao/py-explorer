@@ -77,6 +77,9 @@ class DirWinActive(DirWin):
         selected_path = self.get_child_path()
         return selected_path.is_dir()
 
+    def is_dir_empty(self) -> bool:
+        return len(os.listdir(self.get_child_path())) == 0
+
     def get_child_path(self) -> Path:
         return Path(os.curdir) / self._entries[self.selected]
 

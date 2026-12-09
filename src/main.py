@@ -1,5 +1,6 @@
 import curses
 import os
+import pyperclip
 from pathlib import Path
 
 import entry
@@ -78,7 +79,10 @@ class App:
 
             # Change to child
             elif self.__input_win.lr == 1:
-                if not self.__act_win.is_dir_selected():
+                if (
+                    not self.__act_win.is_dir_selected()
+                    or self.__act_win.is_dir_empty()
+                ):
                     curses.beep()
                 else:
                     os.chdir(self.__act_win.get_child_path())
@@ -94,6 +98,11 @@ class App:
 
             curses.doupdate()
             self.__first_frame = False
+
+        # Copy final path to clipboard
+        pyperclip.copy(
+            f'cd "{str(Path(os.curdir).resolve()).replace("'", "\\'")}"'
+        )
 
 
 if __name__ == "__main__":
