@@ -41,6 +41,9 @@ class InputWin:
                 self.__key_combo = []
             case [32]:
                 self.__key_combo = []
+            case _:
+                curses.beep()
+                self.__key_combo = []
 
         # Reset if 2 keys reached
         if len(self.__key_combo) >= 2:
