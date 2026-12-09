@@ -7,9 +7,11 @@ class InputWin:
         self.__key_combo: list[int] = []
         self.quitted = False
         self.scroll = 0
+        self.lr = 0
 
     def get_input(self) -> None:
         self.scroll = 0
+        self.lr = 0
 
         key_code = self.__win.getch()
         if key_code == -1:
@@ -30,6 +32,12 @@ class InputWin:
                 self.__key_combo = []
             case [107]:  # k
                 self.scroll = -1
+                self.__key_combo = []
+            case [104]:  # h
+                self.lr = -1
+                self.__key_combo = []
+            case [108]:  # l
+                self.lr = 1
                 self.__key_combo = []
 
         # Reset if 2 keys reached
