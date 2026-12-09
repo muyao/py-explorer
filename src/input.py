@@ -39,6 +39,8 @@ class InputWin:
             case [108]:  # l
                 self.lr = 1
                 self.__key_combo = []
+            case [32]:
+                self.__key_combo = []
 
         # Reset if 2 keys reached
         if len(self.__key_combo) >= 2:
